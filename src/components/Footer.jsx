@@ -116,7 +116,7 @@ const Footer = () => {
           <h3 className="text-xl font-heading font-semibold mb-6">Contact Us</h3>
           <ul className="space-y-4 text-sm">
             <li><a href="mailto:support@cloudhouse247.com" className="hover:text-[#10B981]">support@cloudhouse247.com</a></li>
-            <li><a href="tel:+" className="hover:text-[#10B981]">+1 (234) 567-890</a></li>
+            {/* <li><a href="tel:+" className="hover:text-[#10B981]">+1 (234) 567-890</a></li> */}
             <li><p className="hover:text-[#10B981]">9450 Southwest Gemini Drive,</p></li>
             <li><p className="hover:text-[#10B981]">Beaverton, OR, 97008, USA</p></li>
           </ul>
