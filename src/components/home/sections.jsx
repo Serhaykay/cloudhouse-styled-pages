@@ -6,7 +6,7 @@ import { PiMinusBold, PiPlusBold } from "react-icons/pi";
 import { Arrow, primaryClass, pulse } from "./buttons";
 import { Reveal } from "./motion";
 
-export const BOOKING_LINK = "usman-abdulhakeem-olamilekan-olarlemilion-othohh/30min";
+export const BOOKING_LINK = "cloudhouse-xzsgza/30min";
 export const BOOKING_URL = `https://cal.com/${BOOKING_LINK}`;
 
 export const heading = "font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl";
