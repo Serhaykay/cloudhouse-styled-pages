@@ -1,36 +1,39 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import Accordion from '@/components/ui/accordion';
+import { PiBrowsersDuotone, PiGaugeDuotone, PiStorefrontDuotone, PiWrenchDuotone } from 'react-icons/pi';
+
 import Footer from '../components/Footer';
-import searchengineImage from '../assets/images/search-engine.png';
-import webdevImage from '../assets/images/webdev.png';
-import webcamImage from '../assets/images/webcam.png';
-import cleanImage from '../assets/images/CleanCode.png';
-import CloudhousePackages from '../components/CloudhousePackages'
-import cloudhouseservices from "../assets/images/cloudhouse-service.jpg";
+import Packages from '../components/CloudhousePackages';
+import { Reveal, Spotlight } from '../components/home/motion';
+import { CallToAction, Faq, PageHero, SectionHead } from '../components/home/sections';
+import { FixVisual, IntegrationVisual, SpeedVisual, WebVisual } from '../components/home/ServiceVisuals';
+import heroImage from '../assets/images/cloudhouse-service.jpg';
 
 const services = [
   {
     title: 'Web Development & Design',
     desc: 'Crafting modern, responsive websites with cutting-edge technology like React.js, Tailwind CSS, and more.',
-    img: webdevImage,
+    Visual: WebVisual,
+    Icon: PiBrowsersDuotone,
   },
   {
     title: 'Shopify Services',
     desc: 'Custom Shopify store setup, app integrations, bug fixing, and full support for eCommerce growth.',
-    img: webcamImage,
+    Visual: IntegrationVisual,
+    Icon: PiStorefrontDuotone,
   },
   {
     title: 'SEO & Optimization',
     desc: 'Boost your visibility on search engines with advanced SEO techniques and site performance improvements.',
-    img: searchengineImage,
+    Visual: SpeedVisual,
+    Icon: PiGaugeDuotone,
   },
   {
     title: 'Technical Support',
     desc: 'Ongoing support, maintenance, and troubleshooting to keep your site running smoothly.',
-    img: cleanImage,
-  }
+    Visual: FixVisual,
+    Icon: PiWrenchDuotone,
+  },
 ];
 
 const processSteps = [
@@ -38,7 +41,7 @@ const processSteps = [
   'Proposal & Scope Agreement',
   'Design & Development Phase',
   'Testing & Quality Assurance',
-  'Launch & Ongoing Support'
+  'Launch & Ongoing Support',
 ];
 
 const faqs = [
@@ -83,7 +86,7 @@ const faqs = [
     answer: (
       <p>
         You only need to register with us as a partner{" "}
-        <Link to="/contact" className="text-indigo-300 underline">
+        <Link to="/contact" className="text-brand underline">
           here
         </Link>
         .
@@ -106,181 +109,62 @@ const faqs = [
   },
 ];
 
+const Services = () => (
+  <div className="bg-white">
+    <PageHero
+      title="Our services"
+      text="Expert solutions in Web Development, Shopify, SEO, and Support to elevate your digital presence."
+      image={heroImage}
+    />
 
-// Partner logos marquee
-const PartnerLogos = () => {
-  const logos = [
-    upworkImage,
-    fiverrImage,
-    shopifyImage,
-    freelancerImage,
-    wordpressImage,
-    wooImage,
-    gemImage,
-    reploImage,
-    pageflyImage,
-  ];
-
-  const settings = {
-    infinite: true,
-    autoplay: true,
-    autoplaySpeed: 0,
-    speed: 8000,
-    cssEase: "linear",
-    slidesToShow: 6,
-    slidesToScroll: 1,
-    arrows: false,
-    pauseOnHover: false,
-    responsive: [
-      { breakpoint: 1024, settings: { slidesToShow: 4 } },
-      { breakpoint: 768, settings: { slidesToShow: 3 } },
-      { breakpoint: 480, settings: { slidesToShow: 2 } },
-    ],
-  };
-
-  return (
-    <section className="py-8 bg-gray-50 pt-8 pb-8">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center mb-16">
-          Trusted By <span className="text-emerald-600">20+</span> Partners
-        </h2>
-
-        <Slider {...settings} className="w-full">
-          {logos.map((logo, i) => (
-            <div
-              key={i}
-              className="px-4 flex justify-center items-center border-t border-b border-gray-300"
-            >
-              <img
-                src={logo}
-                alt={`Partner ${i}`}
-                className="h-16 w-auto object-contain"
-              />
-            </div>
-          ))}
-        </Slider>
+    <section className="bg-mist px-6 py-28">
+      <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
+        {services.map(({ title, desc, Visual, Icon }, i) => (
+          <Reveal key={title} delay={(i % 2) * 0.1}>
+            <Spotlight className="border border-black/10 bg-white hover:border-brand/50 hover:shadow-2xl hover:shadow-brand/10">
+              <div aria-hidden="true" className="flex h-72 items-center justify-center overflow-hidden bg-gradient-to-b from-mist to-white px-6">
+                <Visual />
+              </div>
+              <div className="flex gap-4 p-7">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-2xl text-white"><Icon /></span>
+                <div>
+                  <h2 className="font-display text-xl font-bold">{title}</h2>
+                  <p className="mt-1.5 text-black/60">{desc}</p>
+                </div>
+              </div>
+            </Spotlight>
+          </Reveal>
+        ))}
       </div>
     </section>
-  );
-};
 
-const Services = () => {
-  return (
-    <div className="pt-0 space-y-24 bg-[#F9FAFB] text-[#1E293B]">
-      {/* Hero Section */}
-      <section className="relative h-[70vh] text-white flex items-center justify-center overflow-hidden">
-  {/* Background Image */}
-  <img
-    src={cloudhouseservices} 
-    alt="Cloud House Services"
-    className="absolute inset-0 w-full h-full object-cover"
-  />
-
-  {/* Overlay */}
-  <div className="absolute inset-0 bg-black/50 z-0" />
-
-  {/* Content */}
-  <div className="relative z-10 text-center px-6 pt-24">
-    <motion.h1
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.1 }}
-      className="text-4xl md:text-5xl font-bold mb-4"
-    >
-      Our Services
-    </motion.h1>
-    <motion.p
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.2 }}
-      className="text-lg md:text-xl mb-8"
-    >
-      <span className="text-lg font-body max-w-2xl mx-auto block">
-        Expert solutions in Web Development, Shopify, SEO, and Support to elevate your digital presence.
-      </span>
-    </motion.p>
-  </div>
-</section>
-
-
-      {/* Services Grid */}
-      <section className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 px-6 max-w-7xl mx-auto">
-        {services.map((service, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.2 }}
-            className="bg-white rounded-xl shadow-xl hover:shadow-2xl transition-all p-6 text-center border border-gray-100"
-          >
-            <img
-              src={service.img}
-              alt={service.title}
-              className="h-40 w-full object-contain md:object-cover rounded-xl mb-4"
-            />
-
-            <h3 className="text-xl font-accent text-emerald-500 font-semibold mb-2">{service.title}</h3>
-            <p className="text-sm font-body">{service.desc}</p>
-          </motion.div>
-        ))}
-      </section>
-
-      {/* Process Section */}
-      <section className="px-6 max-w-5xl mx-auto">
-        <h2 className="text-3xl font-heading text-center font-bold mb-10">How We Work</h2>
-        <div className="grid md:grid-cols-5 gap-6">
+    <section className="bg-black px-6 py-28 text-white">
+      <div className="mx-auto max-w-6xl">
+        <SectionHead dark title="How we work" />
+        {/* A real sequence, so the steps are numbered */}
+        <ol className="grid gap-8 md:grid-cols-5 md:gap-4">
           {processSteps.map((step, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
-              className="bg-[#E0E7FF] text-[#1E293B] rounded-xl p-4 text-center font-medium shadow-md"
-            >
-              Step {i + 1}:<br />{step}
-            </motion.div>
+            <li key={step}>
+              <Reveal delay={i * 0.12}>
+                <div className="mb-5 flex items-center gap-3">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-brand font-display text-lg font-bold">{i + 1}</span>
+                  {i < processSteps.length - 1 && <span aria-hidden="true" className="hidden h-px flex-1 bg-white/20 md:block" />}
+                </div>
+                <h3 className="font-display text-xl font-bold leading-snug">{step}</h3>
+              </Reveal>
+            </li>
           ))}
-        </div>
-      </section>
-
-    
-
-    <section>
-      <CloudhousePackages />
+        </ol>
+      </div>
     </section>
 
-
-      {/* FAQ Accordion Section */}
-      <section className="max-w-4xl mx-auto px-6">
-        <h2 className="text-3xl font-heading text-center font-bold mb-10">Frequently Asked Questions</h2>
-        <Accordion>
-          {faqs.map((item, i) => (
-            <div key={i} question={item.question} answer={item.answer} />
-          ))}
-        </Accordion>
-      </section>
-
-      {/* Call to Action Section */}
-      <section className="bg-[#1E293B] text-white px-6 py-16">
-        <div className=' text-center'>
-          <h2 className="text-3xl font-heading font-bold mb-4">Let’s Build Together</h2>
-          <p className="text-lg font-body mb-8">Have a custom project in mind? Let’s craft a solution just for you.</p>
-          <Link
-            to="/contact"
-            className="bg-[#10B981] text-white px-6 py-3 text-center rounded-xl font-semibold hover:bg-[#0f766e] transition"
-          >
-            Request a Free Quote
-          </Link>
-
-        </div>
-      {/* Footer */}
-      <Footer />
-      </section>
-
+    <Packages />
+    <div className="border-t border-black/10">
+      <Faq faqs={faqs} title="Frequently asked questions" />
     </div>
-  );
-};
+    <CallToAction title="Let’s build together" text="Have a custom project in mind? Let’s craft a solution just for you." label="Request a free quote" />
+    <Footer />
+  </div>
+);
 
 export default Services;

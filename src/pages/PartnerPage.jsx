@@ -1,7 +1,11 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import emailjs from "emailjs-com";
-import { toast } from "react-toastify";
+import React from "react";
+import { PiHeadsetDuotone, PiMoneyDuotone, PiSealCheckDuotone, PiToolboxDuotone } from "react-icons/pi";
+
+import Footer from "../components/Footer";
+import MessageForm from "../components/home/MessageForm";
+import { Arrow, primaryClass, pulse } from "../components/home/buttons";
+import { Reveal, Spotlight } from "../components/home/motion";
+import { CallToAction, Faq, PageHero, SectionHead } from "../components/home/sections";
 
 const faqs = [
   {
@@ -9,7 +13,7 @@ const faqs = [
     answer: (
       <>
         You only need to register with us as a partner{" "}
-        <a href="/contact" className="text-emerald-500 underline">
+        <a href="/contact" className="text-brand underline">
           here
         </a>
         .
@@ -30,263 +34,112 @@ const faqs = [
   },
 ];
 
-const PartnerPage = () => {
-  const [formData, setFormData] = useState({
-    user_name: "",
-    user_email: "",
-    message: "",
-  });
-  const [sending, setSending] = useState(false);
-  const [activeFAQ, setActiveFAQ] = useState(null);
+const benefits = [
+  [PiMoneyDuotone, "Grow Your Income", "Earn passive income on every project without extra work."],
+  [PiToolboxDuotone, "Premium Resources", "Get access to tools, insights, and support from our team."],
+  [PiSealCheckDuotone, "Trusted by Brands", "We partner with global businesses you can trust."],
+  [PiHeadsetDuotone, "Dedicated Support", "Our experts are here to help you succeed."],
+];
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+const steps = ["Apply as a Partner", "Get Verified", "Start Earning", "Receive Payments"];
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSending(true);
+const quotes = [
+  {
+    name: "Sarah Johnson",
+    feedback:
+      "Partnering with Cloudhouse247 has been a game-changer. I earn commissions without extra effort!",
+  },
+  {
+    name: "Michael Lee",
+    feedback:
+      "The process is smooth, the team is supportive, and payments are always on time.",
+  },
+  {
+    name: "Aisha Bello",
+    feedback:
+      "I recommend Cloudhouse247 to anyone looking to grow their income through partnerships.",
+  },
+];
 
-    emailjs
-      .send(
-        "service_4vgij7w",
-        "template_kwtrrsp",
-        formData,
-        "L1n6Ev9Xt5gNmQkrD"
-      )
-      .then(() => {
-        toast.success("Message sent successfully!");
-        setFormData({ user_name: "", user_email: "", message: "" });
-      })
-      .catch((error) => {
-        console.error("EmailJS error:", error);
-        toast.error("Failed to send message. Please try again later.");
-      })
-      .finally(() => {
-        setSending(false);
-      });
-  };
+const PartnerPage = () => (
+  <div className="bg-white">
+    <PageHero
+      title="Partner with Cloudhouse247"
+      text="At Cloudhouse247, we believe that great things happen when we work together. Join us to earn, innovate, and grow — no technical expertise required."
+    >
+      <a href="#partner-form" className={`${primaryClass} ${pulse}`}>Become a partner<Arrow /></a>
+    </PageHero>
 
-  return (
-    <div className="min-h-screen bg-gray-50 text-gray-800">
-      {/* Hero */}
-      <section className="max-w-5xl mx-auto px-6 py-20 mt-28 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold text-emerald-500 mb-6"
-        >
-          Partner With Cloudhouse247
-        </motion.h1>
-        <p className="text-lg md:text-xl leading-relaxed mb-8">
-          At <span className="font-semibold">Cloudhouse247</span>, we believe
-          that great things happen when we work together. Join us to earn,
-          innovate, and grow — no technical expertise required.
-        </p>
-        <a
-          href="#partner-form"
-          className="inline-block px-8 py-4 bg-emerald-500 text-white font-semibold rounded-xl shadow-lg hover:bg-emerald-600 transition-all"
-        >
-          Become a Partner
-        </a>
-      </section>
-
-      {/* Why Partner With Us */}
-      <section className="bg-white py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-emerald-500 mb-12">
-            Why Partner With Us
-          </h2>
-          <div className="grid md:grid-cols-4 gap-8">
-            {[
-              { title: "Grow Your Income", desc: "Earn passive income on every project without extra work." },
-              { title: "Premium Resources", desc: "Get access to tools, insights, and support from our team." },
-              { title: "Trusted by Brands", desc: "We partner with global businesses you can trust." },
-              { title: "Dedicated Support", desc: "Our experts are here to help you succeed." },
-            ].map((item, idx) => (
-              <div key={idx} className="p-6 border rounded-xl shadow-sm hover:shadow-lg transition">
-                <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
-                <p className="text-gray-600">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="bg-gray-50 py-16">
-        <div className="max-w-5xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-emerald-500 mb-12">
-            How It Works
-          </h2>
-          <div className="grid md:grid-cols-4 gap-8 text-center">
-            {[
-              "Apply as a Partner",
-              "Get Verified",
-              "Start Earning",
-              "Receive Payments",
-            ].map((step, idx) => (
-              <div key={idx} className="p-6 rounded-xl border bg-white shadow-sm">
-                <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center rounded-full bg-emerald-100 text-emerald-600 font-bold">
-                  {idx + 1}
-                </div>
-                <p className="font-medium">{step}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="bg-white py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-emerald-500 mb-12">
-            What Our Partners Say
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Sarah Johnson",
-                feedback:
-                  "Partnering with Cloudhouse247 has been a game-changer. I earn commissions without extra effort!",
-              },
-              {
-                name: "Michael Lee",
-                feedback:
-                  "The process is smooth, the team is supportive, and payments are always on time.",
-              },
-              {
-                name: "Aisha Bello",
-                feedback:
-                  "I recommend Cloudhouse247 to anyone looking to grow their income through partnerships.",
-              },
-            ].map((item, idx) => (
-              <div key={idx} className="p-6 rounded-xl shadow-md bg-gray-50">
-                <p className="italic mb-4">“{item.feedback}”</p>
-                <h4 className="font-semibold text-emerald-600">{item.name}</h4>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ + Info */}
-      <section className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12">
-        {/* Left Info */}
-        <div>
-          <h2 className="text-3xl font-bold text-emerald-500 mb-6">Frequently Asked Questions</h2>
-          <p className="text-gray-600 mb-6">
-            We’ve gathered the most common questions to help you get started quickly.
-          </p>
-        </div>
-
-        {/* Right Accordion */}
-        <div className="space-y-4">
-          {faqs.map((faq, idx) => (
-            <div key={idx} className="border rounded-xl overflow-hidden">
-              <button
-                onClick={() => setActiveFAQ(activeFAQ === idx ? null : idx)}
-                className="w-full flex justify-between items-center px-6 py-4 bg-white hover:bg-gray-50 text-left font-medium"
-              >
-                {faq.question}
-                <span>{activeFAQ === idx ? "−" : "+"}</span>
-              </button>
-              <AnimatePresence>
-                {activeFAQ === idx && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="px-6 pb-4 text-gray-600"
-                  >
-                    {faq.answer}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+    <section className="bg-mist px-6 py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHead title="Why partner with us" />
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {benefits.map(([Icon, title, text], i) => (
+            <Reveal key={title} delay={i * 0.08}>
+              <Spotlight className="border border-black/10 bg-white p-7 hover:border-brand/50 hover:shadow-2xl hover:shadow-brand/10">
+                <span className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-3xl text-white"><Icon aria-hidden="true" /></span>
+                <h3 className="font-display text-xl font-bold">{title}</h3>
+                <p className="mt-2 text-black/60">{text}</p>
+              </Spotlight>
+            </Reveal>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Contact Form */}
-      <section
-        id="partner-form"
-        className="bg-white shadow-lg rounded-2xl max-w-3xl mx-auto p-10 mb-20"
-      >
-        <h2 className="text-3xl font-bold text-center text-emerald-500 mb-6">
-          Get In Touch
-        </h2>
-        <p className="text-center text-gray-600 mb-8">
-          Interested in becoming a partner? Fill out the form and we’ll get back to you.
-        </p>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-left text-sm font-medium mb-2">Name</label>
-              <input
-                type="text"
-                name="user_name"
-                value={formData.user_name}
-                onChange={handleChange}
-                required
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-            <div>
-              <label className="block text-left text-sm font-medium mb-2">Email</label>
-              <input
-                type="email"
-                name="user_email"
-                value={formData.user_email}
-                onChange={handleChange}
-                required
-                className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-left text-sm font-medium mb-2">Message</label>
-            <textarea
-              name="message"
-              rows="5"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            ></textarea>
-          </div>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            type="submit"
-            disabled={sending}
-            className={`w-full px-6 py-3 font-semibold rounded-lg shadow-md transition-all ${
-              sending
-                ? "bg-gray-400 cursor-not-allowed"
-                : "bg-emerald-500 text-white hover:bg-emerald-600"
-            }`}
-          >
-            {sending ? "Sending..." : "Submit"}
-          </motion.button>
-        </form>
-      </section>
+    <section className="bg-black px-6 py-28 text-white">
+      <div className="mx-auto max-w-6xl">
+        <SectionHead dark title="How it works" />
+        <ol className="grid gap-8 md:grid-cols-4 md:gap-4">
+          {steps.map((step, i) => (
+            <li key={step}>
+              <Reveal delay={i * 0.12}>
+                <div className="mb-5 flex items-center gap-3">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-brand font-display text-lg font-bold">{i + 1}</span>
+                  {i < steps.length - 1 && <span aria-hidden="true" className="hidden h-px flex-1 bg-white/20 md:block" />}
+                </div>
+                <h3 className="font-display text-xl font-bold">{step}</h3>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
 
-      {/* Final CTA */}
-      <section className="text-center py-12 bg-emerald-500 text-white">
-        <h2 className="text-2xl md:text-3xl font-bold mb-4">
-          Ready to Start Partnering With Us?
-        </h2>
-        <a
-          href="/contact"
-          className="inline-block px-8 py-4 bg-white text-emerald-600 font-semibold rounded-xl shadow-lg hover:bg-gray-100 transition-all"
-        >
-          Contact Us Today
-        </a>
-      </section>
+    <section className="px-6 py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHead title="What our partners say" />
+        <div className="grid gap-5 md:grid-cols-3">
+          {quotes.map((item, i) => (
+            <Reveal key={item.name} delay={i * 0.1}>
+              <figure className="flex h-full flex-col justify-between rounded-3xl border border-black/10 p-7">
+                <blockquote className="text-lg leading-relaxed text-black/75">“{item.feedback}”</blockquote>
+                <figcaption className="mt-8 flex items-center gap-3 font-semibold">
+                  <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-brand font-display text-white">{item.name.charAt(0)}</span>
+                  {item.name}
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <div className="border-t border-black/10">
+      <Faq faqs={faqs} title="Frequently asked questions" />
     </div>
-  );
-};
+
+    <section id="partner-form" className="scroll-mt-28 bg-mist px-6 py-28">
+      <Reveal className="mx-auto max-w-3xl rounded-3xl border border-black/10 bg-white p-7 shadow-2xl shadow-black/5 md:p-12">
+        <h2 className="font-display text-4xl font-extrabold tracking-tight">Get in touch</h2>
+        <p className="mb-8 mt-3 text-black/60">Interested in becoming a partner? Fill out the form and we’ll get back to you.</p>
+        <MessageForm label="Send my application" />
+      </Reveal>
+    </section>
+
+    <CallToAction title="Ready to start partnering with us?" text="Talk to us about how the partner program works." label="Contact us today" />
+    <Footer />
+  </div>
+);
 
 export default PartnerPage;

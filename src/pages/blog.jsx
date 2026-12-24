@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { client } from "../sanityClient"; // Assuming client is properly configured
-import { Link } from "react-router-dom"; // For linking to individual blog posts
-import { PortableText } from "@portabletext/react"; // For rendering rich text
+import { client } from "../sanityClient";
+import { Link } from "react-router-dom";
+
+import Footer from "../components/Footer";
+import { Reveal, Spotlight } from "../components/home/motion";
+import { PageHero } from "../components/home/sections";
 
 const Blog = () => {
   const [posts, setPosts] = useState([]);
@@ -38,59 +41,40 @@ const Blog = () => {
     fetchPosts();
   }, []);
 
-  // Loading and error handling
-  if (loading) {
-    return <div className="text-center py-20">Loading...</div>;
-  }
-
-  if (error) {
-    return <div className="text-center py-20 text-red-500">{error}</div>;
-  }
-
-  if (posts.length === 0) {
-    return <div className="text-center py-20">No blog posts found.</div>;
-  }
+  const status = loading ? "Loading posts..." : error || (posts.length === 0 ? "No blog posts found." : "");
 
   return (
-    <div className="font-[Poppins] max-w-7xl mx-auto px-4 py-20">
-      <h1 className="text-4xl font-bold text-emerald-500 mb-12 text-center">Our Blog</h1>
-      
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {posts.map((post) => (
-          <div
-            key={post.slug.current}
-            className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col"
-          >
-            {post.mainImage?.asset?.url && (
-              <img
-                src={post.mainImage.asset.url}
-                alt={post.title}
-                className="w-full h-56 object-cover"
-              />
-            )}
-            <div className="p-6 flex flex-col flex-grow">
-              <h2 className="text-2xl font-semibold text-emerald-500 mb-2">
-                <Link to={`/blog/${post.slug.current}`}>{post.title}</Link>
-              </h2>
-              <p className="text-sm text-gray-500 mb-4">
-                {new Date(post.publishedAt).toDateString()}
-              </p>
-              <div className="flex-grow line-clamp-3 text-gray-700 text-sm">
-                {/* Optional: Short excerpt from body */}
-                <PortableText value={post.body} />
-              </div>
-              <Link
-                to={`/blog/${post.slug.current}`}
-                className="mt-4 text-emerald-500 font-medium hover:underline"
-              >
-                Read more →
-              </Link>
-            </div>
+    <div className="bg-mist">
+      <PageHero title="Our blog" text="Notes on Shopify, websites and growing a business online." />
+
+      <section className="min-h-[40vh] px-6 py-24">
+        {status ? (
+          <p role="status" className="py-16 text-center text-lg text-black/60">{status}</p>
+        ) : (
+          <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, i) => (
+              <Reveal key={post.slug.current} delay={(i % 3) * 0.08}>
+                <Spotlight className="border border-black/10 bg-white hover:border-brand/50 hover:shadow-2xl hover:shadow-brand/10">
+                  <Link to={`/blog/${post.slug.current}`} className="flex h-full flex-col">
+                    {post.mainImage?.asset?.url && (
+                      <img src={post.mainImage.asset.url} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105" />
+                    )}
+                    <div className="relative flex flex-1 flex-col bg-white p-7">
+                      <p className="text-sm text-black/50">{new Date(post.publishedAt).toDateString()}</p>
+                      <h2 className="mt-2 font-display text-2xl font-bold leading-snug">{post.title}</h2>
+                      <span className="mt-auto pt-6 font-semibold text-brand underline underline-offset-4">Read the post</span>
+                    </div>
+                  </Link>
+                </Spotlight>
+              </Reveal>
+            ))}
           </div>
-        ))}
-      </div>
+        )}
+      </section>
+
+      <Footer />
     </div>
-  );  
+  );
 };
 
 export default Blog;

@@ -1,180 +1,249 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-import CloudhousePackages from '../components/CloudhousePackages'
-import Footer from "../components/Footer";
-import emailjs from 'emailjs-com';
-import Slider from "react-slick";
 import { toast } from "react-hot-toast";
-import Accordion from '@/components/ui/accordion';
-import {faqs} from '../Utils/data'
-import {testimonials} from '../Utils/data'
-import {services} from '../Utils/data'
+import {
+  PiBrowsersDuotone, PiCheckBold, PiCodeDuotone, PiDeviceMobileDuotone, PiGaugeDuotone, PiLightningDuotone, PiPaintBrushBroadDuotone,
+  PiPlugsConnectedDuotone, PiSealCheckDuotone, PiStarFill,
+  PiWrenchDuotone,
+} from "react-icons/pi";
 
+import Footer from "../components/Footer";
+import StoreDemo from "../components/StoreDemo";
+import { Arrow, primaryClass, pulse } from "../components/home/buttons";
+import PartnerLogos from "../components/home/PartnerLogos";
+import { CountUp, Reveal, Spotlight } from "../components/home/motion";
+import { AppVisual, FixVisual, IntegrationVisual, SpeedVisual, ThemeVisual, WebVisual } from "../components/home/ServiceVisuals";
+import Packages from "../components/CloudhousePackages";
+import { CallToAction, Faq, SectionHead, heading } from "../components/home/sections";
+import { faqs, testimonials, services } from "../Utils/data";
 
+const AUDIT_ENDPOINT = "https://sheetdb.io/api/v1/6y0ilhmev30cb";
 
+// Drawing, icon and grid width for each service, keyed by its title
+const serviceStyle = {
+  "Web Development": [WebVisual, PiBrowsersDuotone, "lg:col-span-4"],
+  "Shopify Integration": [IntegrationVisual, PiPlugsConnectedDuotone, "lg:col-span-2"],
+  "Bug Fixing & Support": [FixVisual, PiWrenchDuotone, "lg:col-span-2"],
+  "Page Optimization": [SpeedVisual, PiGaugeDuotone, "lg:col-span-4"],
+  "App Development": [AppVisual, PiDeviceMobileDuotone, "lg:col-span-3"],
+  "Shopify Theme Set ups": [ThemeVisual, PiPaintBrushBroadDuotone, "lg:col-span-3"],
+};
 
-// images
-import bannerImage from "../assets/images/banner.jpeg";
-import shopifyImage from "../assets/images/shopify.svg";
-import upworkImage from "../assets/images/upwork1.png";
-import wordpressImage from "../assets/images/wordpress.png";
-import freelancerImage from "../assets/images/fl-logo.svg";
-import wooImage from "../assets/images/wooc.png";
-import gemImage from "../assets/images/gemcommerce.png";
-import reploImage from "../assets/images/replo.svg";
-import pageflyImage from "../assets/images/pagefly1.png";
-import fiverrImage from "../assets/images/fiverr1.png";
+const reasons = [
+  [PiLightningDuotone, "Fast delivery", "We ensure your projects are completed on time, every time."],
+  [PiSealCheckDuotone, "Shopify experts", "Certified developers ready to take your store to the next level."],
+  [PiCodeDuotone, "Clean, modern code", "We write scalable, maintainable code that performs perfectly."],
+];
 
-import fastImage from "../assets/images/faster.png";
-import ourexpertImage from "../assets/images/ourexpert.png";
-import cleancodeImage from "../assets/images/CleanCode.png";
+const stats = [
+  [5, "Years of industry expertise"],
+  [150, "Successful projects delivered"],
+  [27, "Countries served"],
+  [20, "Partners trust us"],
+];
 
-
-
-
-
-
-
-
-
-// Partner logos marquee
-const PartnerLogos = () => {
-  const logos = [
-    upworkImage,
-    fiverrImage,
-    shopifyImage,
-    freelancerImage,
-    wordpressImage,
-    wooImage,
-    gemImage,
-    reploImage,
-    pageflyImage,
-  ];
-
-  const settings = {
-    infinite: true,
-    autoplay: true,
-    autoplaySpeed: 0,
-    speed: 8000,
-    cssEase: "linear",
-    slidesToShow: 4,
-    slidesToScroll: 1,
-    arrows: false,
-    pauseOnHover: false,
-    responsive: [
-      { breakpoint: 1024, settings: { slidesToShow: 4 } },
-      { breakpoint: 768, settings: { slidesToShow: 4 } },
-      { breakpoint: 480, settings: { slidesToShow: 2 } },
-    ],
-  };
+const Hero = () => {
+  const reduce = useReducedMotion();
+  const rise = (delay) => ({
+    initial: reduce ? false : { opacity: 0, y: 30 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay, ease: [0.21, 0.65, 0.35, 1] },
+  });
 
   return (
-    <section className="py-8 bg-gray-50 pt-8 pb-8">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center mb-16">
-          Trusted By <span className="text-emerald-600">20+</span> Partners
-        </h2>
+    <section className="relative overflow-hidden bg-black px-6 pb-24 pt-36 text-white md:pt-44">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-0 h-[36rem] w-[36rem] rounded-full bg-brand/70 blur-[120px]" />
 
-        <Slider {...settings} className="w-full">
-          {logos.map((logo, i) => (
-            <div
-              key={i}
-              className="px-4 flex justify-center items-center border-t border-b border-gray-300"
-            >
-              <img
-                src={logo}
-                alt={`Partner ${i}`}
-                className="h-16 w-auto object-contain"
-              />
-            </div>
-          ))}
-        </Slider>
+      <div className="relative mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <motion.h1 {...rise(0)} className="font-display text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl">
+            Let’s build your store and elevate your brand
+          </motion.h1>
+          <motion.p {...rise(0.12)} className="mt-7 max-w-lg text-lg text-white/70 md:text-xl">
+            Cloudhouse247 builds, fixes and speeds up Shopify stores, websites and apps.
+          </motion.p>
+          <motion.div {...rise(0.24)} className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <Link to="/contact" className={`${primaryClass} ${pulse}`}>Start your project<Arrow /></Link>
+            <a href="#audit" className="inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-4 font-semibold transition hover:bg-white hover:text-black">
+              Get a free page review
+            </a>
+          </motion.div>
+        </div>
+        <motion.div {...rise(0.3)}>
+          <StoreDemo />
+        </motion.div>
       </div>
     </section>
   );
 };
-const AuditBanner = () => {
-  const [formData, setFormData] = useState({
-    email: "",
-    website_url: "",
-  });
 
+const Services = () => (
+  <section className="bg-mist px-6 py-28">
+    <div className="mx-auto max-w-6xl">
+      <SectionHead title="What we can do for you" text="Everything your store needs, from the first build to ongoing support." />
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+        {services.map((item, i) => {
+          const [Visual, Icon, span] = serviceStyle[item.title];
+          return (
+            <Reveal key={item.title} delay={(i % 2) * 0.1} className={span}>
+              <Spotlight className="border border-black/10 bg-white hover:border-brand/50 hover:shadow-2xl hover:shadow-brand/10">
+                <Link to="/services" className="flex h-full flex-col">
+                  <div aria-hidden="true" className="flex h-72 items-center justify-center overflow-hidden bg-gradient-to-b from-mist to-white px-6">
+                    <Visual />
+                  </div>
+                  <div className="flex flex-1 gap-4 p-7">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-2xl text-white">
+                      <Icon />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-xl font-bold">{item.title}</h3>
+                      <p className="mt-1.5 text-black/60">{item.desc}</p>
+                    </div>
+                  </div>
+                </Link>
+              </Spotlight>
+            </Reveal>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
+
+const WhyUs = () => (
+  <section className="bg-black px-6 py-28 text-white">
+    <div className="mx-auto max-w-6xl">
+      <SectionHead dark title="Why stores choose Cloudhouse247" />
+      <dl className="mb-16 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/10 lg:grid-cols-4">
+        {stats.map(([value, label]) => (
+          <div key={label} className="flex flex-col-reverse justify-end bg-black p-7 md:p-9">
+            <dt className="mt-3 text-white/60">{label}</dt>
+            <dd className="font-display text-5xl font-extrabold tabular-nums md:text-6xl"><CountUp to={value} /></dd>
+          </div>
+        ))}
+      </dl>
+      <div className="grid gap-5 md:grid-cols-3">
+        {reasons.map(([Icon, title, text], i) => (
+          <Reveal key={title} delay={i * 0.1}>
+            <Spotlight dark className="border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent p-8 hover:border-[#7C5CD6]">
+              <span className="mb-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-brand text-3xl"><Icon aria-hidden="true" /></span>
+              <h3 className="font-display text-2xl font-bold">{title}</h3>
+              <p className="mt-3 text-white/65">{text}</p>
+            </Spotlight>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+const Review = ({ item }) => (
+  <figure className="flex w-[19rem] shrink-0 flex-col justify-between rounded-3xl border border-black/10 bg-white p-7 md:w-[25rem]">
+    <div>
+      <div role="img" aria-label="5 out of 5 stars" className="mb-5 flex gap-1 text-brand">
+        {[0, 1, 2, 3, 4].map((n) => <PiStarFill key={n} />)}
+      </div>
+      <blockquote className="leading-relaxed text-black/75">“{item.quote}”</blockquote>
+    </div>
+    <figcaption className="mt-7 flex items-center gap-3 font-semibold">
+      <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-brand font-display text-white">{item.name.charAt(0)}</span>
+      {item.name}
+    </figcaption>
+  </figure>
+);
+
+// Two rows that drift in opposite directions and pause while being read
+const Testimonials = () => {
+  const [paused, setPaused] = useState(false);
+  const rows = [testimonials.slice(0, 6), testimonials.slice(6)];
+
+  return (
+    <section className="overflow-hidden bg-mist py-28">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHead title="What our clients say" />
+      </div>
+      <div className="space-y-5">
+        {rows.map((row, r) => (
+          <div key={r} className="group overflow-hidden motion-reduce:overflow-x-auto">
+            <div
+              className={`flex w-max motion-safe:animate-marquee-slow group-hover:[animation-play-state:paused] ${r ? "[animation-direction:reverse]" : ""}`}
+              style={paused ? { animationPlayState: "paused" } : undefined}
+            >
+              {[0, 1].map((copy) => (
+                <div key={copy} aria-hidden={copy === 1} className={`flex gap-5 pr-5 ${copy ? "motion-reduce:hidden" : ""}`}>
+                  {row.map((item) => <Review key={item.name} item={item} />)}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-10 text-center motion-reduce:hidden">
+        <button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused} className="rounded-full border border-black/20 bg-white px-6 py-3 text-sm font-semibold hover:border-black">
+          {paused ? "Resume scrolling" : "Pause scrolling"}
+        </button>
+      </div>
+    </section>
+  );
+};
+
+const AuditForm = () => {
+  const [formData, setFormData] = useState({ email: "", website_url: "" });
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  // Handle input changes
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  // Check if email already exists in SheetDB
+  // If the duplicate check fails, the submission is still allowed
   const checkEmailExists = async (email) => {
     try {
-      const res = await fetch(
-        `https://sheetdb.io/api/v1/6y0ilhmev30cb/search?email=${encodeURIComponent(
-          email
-        )}`
-      );
+      const res = await fetch(`${AUDIT_ENDPOINT}/search?email=${encodeURIComponent(email)}`);
       const data = await res.json();
       return data.length > 0;
     } catch (err) {
       console.error("Error checking email:", err);
-      return false; // fallback: allow submission if check fails
+      return false;
     }
   };
 
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Validate URL
-    const urlPattern = /^(https?:\/\/)/i;
-    if (!urlPattern.test(formData.website_url)) {
-      setError("Please enter a valid URL starting with http:// or https://");
+    // Accept "mystore.com" as well as a full URL
+    const raw = formData.website_url.trim();
+    const website = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+    if (!/^https?:\/\/[^\s/]+\.[^\s]{2,}$/i.test(website)) {
+      setError("Please enter a valid website address, for example mystore.com");
       return;
     }
 
     setError("");
     setSending(true);
-
     try {
-      // Check for duplicate email
-      const emailExists = await checkEmailExists(formData.email);
-      if (emailExists) {
+      if (await checkEmailExists(formData.email)) {
         toast.error("⚠️ This email has already submitted a request.");
-        setSending(false);
         return;
       }
 
-      // Prepare payload for SheetDB
-      const payload = {
-        data: {
-          email: formData.email,
-          website_url: formData.website_url,
-          requested_at: new Date().toISOString(),
-        },
-      };
-
-      // Submit to SheetDB
-      const res = await fetch("https://sheetdb.io/api/v1/6y0ilhmev30cb", {
+      const res = await fetch(AUDIT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          data: { email: formData.email, website_url: website, requested_at: new Date().toISOString() },
+        }),
       });
 
       if (res.ok) {
         toast.success("🎉 Audit request submitted successfully! Our team will get back to you within 24hrs. Thank you!");
         setFormData({ email: "", website_url: "" });
+        setSent(true);
+        setTimeout(() => setSent(false), 4000);
       } else {
-        const errorData = await res.json();
-        console.error("SheetDB error:", errorData);
-        toast.error("⚠️ Failed to submit request. Check console.");
+        console.error("SheetDB error:", res.status, await res.text());
+        toast.error("⚠️ Failed to submit request. Try again.");
       }
     } catch (err) {
       console.error("Submission error:", err);
@@ -184,455 +253,53 @@ const AuditBanner = () => {
     }
   };
 
-  return (
-    <section className="bg-[#1E293B] py-8 text-white relative overflow-hidden">
-      <div className="max-w-8xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Scrolling Marquee */}
-          <div className="overflow-hidden whitespace-nowrap bg-[#1E293B] py-6 w-full">
-            <motion.div
-              className="inline-block"
-              initial={{ x: "0%" }}
-              animate={{ x: "-50%" }}
-              transition={{ repeat: Infinity, duration: 60, ease: "linear" }}
-            >
-              <span className="text-2xl font-bold text-white mr-8">
-                Get Free Website Page Review Now!!! &nbsp; Get Free Website Page Review Now!!! &nbsp; Get Free Website Page Review Now!!!
-              </span>
-              <span className="text-2xl font-bold text-white mr-8">
-                Get Free Website Page Review Now!!! &nbsp; Get Free Website Page Review Now!!! &nbsp; Get Free Website Page Review Now!!!
-              </span>
-            </motion.div>
-          </div>
+  const inputClass =
+    "w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-white placeholder:text-white/40 transition focus:border-white focus:bg-white/10 focus:outline-none focus:ring-1 focus:ring-white";
 
-          {/* Audit Form */}
-          <form
-            className="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto"
-            onSubmit={handleSubmit}
-          >
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Enter Your Email"
-              required
-              className="px-4 py-3 rounded-lg text-gray-900 w-full md:w-72 focus:outline-none focus:ring-2 focus:ring-indigo-300"
-            />
-            <input
-              type="text"
-              name="website_url"
-              value={formData.website_url}
-              onChange={handleChange}
-              placeholder="Enter Website URL"
-              required
-              className="px-4 py-3 rounded-lg text-gray-900 w-full md:w-72 focus:outline-none focus:ring-2 focus:ring-indigo-300"
-            />
-            <button
-              type="submit"
-              disabled={sending}
-              className="bg-emerald-500 text-[#F9FAFB] px-6 py-3 rounded-lg font-semibold hover:bg-emerald-600 transition whitespace-nowrap"
-            >
-              {sending ? "Sending..." : "Get Audit"}
+  return (
+    <section id="audit" className="scroll-mt-28 px-6 pt-28">
+      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-black px-6 py-14 text-white md:px-14 md:py-20">
+        <div className="relative grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <h2 className={heading}>Get a free page review</h2>
+            <p className="mt-5 max-w-md text-lg text-white/65">Tell us which page to look at. Our team gets back to you within 24 hours.</p>
+          </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold">Website address</span>
+              <input type="text" name="website_url" value={formData.website_url} onChange={handleChange} placeholder="mystore.com" required className={inputClass} />
+            </label>
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold">Your email</span>
+              <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="you@email.com" required className={inputClass} />
+            </label>
+            <button type="submit" disabled={sending} className={`${primaryClass} w-full disabled:opacity-60 ${sent ? "motion-safe:animate-confirm" : sending ? "" : pulse}`}>
+              {sent ? "Request sent" : sending ? "Sending..." : "Get my review"}
+              <Arrow done={sent} />
             </button>
+            {error && <p role="alert" className="font-semibold text-red-300">{error}</p>}
           </form>
         </div>
-
-        {error && (
-          <p className="text-red-200 mt-4 text-center md:text-left">{error}</p>
-        )}
-      </div>
+      </Reveal>
     </section>
   );
 };
-// Home Page
-const Home = () => {
-  
 
-  const features = [
-    {
-      title: "Fast Delivery",
-      desc: "We ensure your projects are completed on time, every time.",
-      img: fastImage,
-    },
-    {
-      title: "Shopify Experts",
-      desc: "Certified developers ready to take your store to the next level.",
-      img: ourexpertImage,
-    },
-    {
-      title: "Clean, Modern Code",
-      desc: "We write scalable, maintainable code that performs perfectly.",
-      img: cleancodeImage,
-    },
-  ];
-
-  return (
-    <div className="pt-0 space-y-0 bg-gray-50 text-slate-800">
-      {/* Hero Banner */}
-      <section
-        className="relative h-[70vh] bg-cover bg-center text-white flex items-center justify-center"
-        style={{ backgroundImage: `url(${bannerImage})` }}
-      >
-        <div className="absolute inset-0 bg-black/50 z-0" />
-        <div className="relative z-10 text-center px-6 pt-24">
-          <motion.h1
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.1 }}
-            className="text-4xl md:text-5xl font-bold mb-4"
-          >
-            Welcome to Cloudhouse247
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl mb-8"
-          >
-            Let’s build your store and elevate your brand
-          </motion.p>
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.4 }}
-          >
-            <Link
-              to="/contact"
-              className="bg-emerald-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-600 transition"
-            >
-              Get Started
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Free Audit Section */}
-      <AuditBanner />
-
-      {/* Partners */}
-      <div className="py-16">
-      <PartnerLogos />  
-
-      </div>
-
-      {/* Services */}
-      <section className="px-6 max-w-6xl mx-auto text-center">
-        <h2 className="text-3xl font-bold mb-10">Our Services</h2>
-        <div className="hidden md:grid md:grid-cols-3 gap-8 text-left">
-          {services.map((item, i) => (
-            <motion.div
-              key={i}
-              className="bg-white shadow-md rounded-xl p-6 border border-gray-100 hover:shadow-lg transition"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.2 }}
-            >
-              <img
-                src={item.img}
-                alt={item.title}
-                className="w-full h-48 object-cover rounded-xl mb-4"
-              />
-              <h3 className="text-xl font-semibold text-emerald-600 mb-2">
-                {item.title}
-              </h3>
-              <p className="text-sm">{item.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-        {/* Mobile Swiper */}
-        <div className="md:hidden">
-          <Swiper
-            spaceBetween={16}
-            slidesPerView={1}
-            modules={[Autoplay, Pagination, Navigation]}
-            autoplay={{ delay: 3000 }}
-            pagination={{ clickable: true }}
-            navigation={true}
-          >
-            {services.map((item, i) => (
-              <SwiperSlide key={i}>
-                <motion.div
-                  className="bg-white shadow-md rounded-xl p-6 border border-gray-100 hover:shadow-lg transition"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.2 }}
-                >
-                  <img
-                    src={item.img}
-                    alt={item.title}
-                    className="w-full h-48 object-cover rounded-xl mb-4"
-                  />
-                  <h3 className="text-xl font-semibold text-emerald-600 mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm">{item.desc}</p>
-                </motion.div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-      </section>
-
-      {/* Partners again */}
-
-      <div className="py-16">
+const Home = () => (
+  <div className="bg-white font-ui text-black">
+    <main>
+      <Hero />
       <PartnerLogos />
-
-      </div>
-
-{/* === Features Section with Slideshow (your original design kept) === */}
-<section className="bg-slate-800 text-white py-16 px-6">
-  <h2 className="text-3xl font-bold text-center mb-10">
-    Why Choose Cloudhouse247?
-  </h2>
-
-  {/* Desktop Grid */}
-  <div className="hidden md:grid max-w-5xl mx-auto md:grid-cols-3 gap-8 text-center">
-    {features.map((item, i) => (
-      <motion.div
-        key={i}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: i * 0.2 }}
-        className="bg-[#F3F4F6] text-slate-800 rounded-xl p-6 shadow-lg"
-      >
-        <img
-          src={item.img}
-          alt={item.title}
-          className="w-full h-48 object-contain rounded-xl mb-4"
-        />
-        <p className="text-lg text-slate-800 font-medium">{item.title}</p>
-        <p className="text-sm text-slate-800">{item.desc}</p>
-      </motion.div>
-    ))}
+      <Services />
+      <WhyUs />
+      <Packages />
+      <Testimonials />
+      <AuditForm />
+      <Faq faqs={faqs} />
+      <CallToAction />
+    </main>
+    <Footer />
   </div>
-
-  {/* Mobile Swiper */}
-  <div className="md:hidden">
-    <Swiper
-      spaceBetween={16}
-      slidesPerView={1}
-      modules={[Autoplay, Pagination, Navigation]}
-      autoplay={{ delay: 3000 }}
-      pagination={{ clickable: true }}
-      navigation={true}
-    >
-      {features.map((item, i) => (
-        <SwiperSlide key={i}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.2 }}
-            className="bg-[#F3F4F6] text-slate-800 rounded-xl p-6 shadow-lg"
-          >
-            <img
-              src={item.img}
-              alt={item.title}
-              className="w-full h-48 object-contain rounded-xl mb-4"
-            />
-            <p className="text-lg text-slate-800 font-medium">{item.title}</p>
-            <p className="text-sm text-slate-800">{item.desc}</p>
-          </motion.div>
-        </SwiperSlide>
-      ))}
-    </Swiper>
-  </div>
-
-  {/* === New Sub-Section === */}
-  <div className="max-w-5xl mx-auto mt-16 grid md:grid-cols-3 gap-8 text-center">
-    {[
-      {
-        title: "5+ Years of Industry Expertise",
-        desc: "We've gained deep insights and hands-on experience in delivering high-quality solutions tailored to our clients' unique needs. Our proven track record reflects our commitment to excellence and continuous growth in a competitive digital landscape.",
-      },
-      {
-        title: "150+ Successful Projects Delivered",
-        desc: "We’ve worked with businesses of all sizes to help them grow and succeed through expert Shopify solutions.",
-      },
-      {
-        title: "Serving Clients in 27+ Countries",
-        desc: "Businesses around the world trust us to deliver custom Shopify solutions tailored to a wide range of markets and industries.",
-      },
-    ].map((item, i) => (
-      <motion.div
-        key={i}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: i * 0.2 }}
-        className="bg-[#1E293B] text-white rounded-xl p-8 shadow-lg"
-      >
-        <p className="text-xl font-bold mb-4">{item.title}</p>
-        <p className="text-sm text-gray-300">{item.desc}</p>
-      </motion.div>
-    ))}
-  </div>
-</section>
-
-
-
-{/* CTA */}
-<section className="px-6 py-20 bg-gray-50 text-center">
-  <h2 className="text-3xl font-bold mb-6">
-    Let’s Build Something Amazing Together
-  </h2>
-  <p className="text-lg mb-8">
-    Ready to get started? We offer tailored solutions to suit your needs.
-    Book a free consultation with us!
-  </p>
-  
-  <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-    <Link
-      to="/contact"
-      className="bg-emerald-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-600 transition"
-    >
-      Book a Free Consultation
-    </Link>
-
-    <a
-      href="https://calendly.com/cloudhouse-info24/30min"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold hover:bg-slate-900 transition"
-    >
-      Book a Call
-    </a>
-  </div>
-</section>
-
-{/* Packages section */}
-
-<section>
-  <CloudhousePackages />
-</section>
-
-{/* Testimonials Section */}
-<section className="bg-[#F3F4F6] px-6 py-16 mx-auto relative">
-  <h2 className="text-3xl font-heading text-center font-bold mb-10">
-    Client Testimonials
-  </h2>
-  <p className="text-lg mb-8 text-center">1,000s of Happy Customers don’t just take our word for it, see what our customers have to say</p>
-
-  <div className="max-w-5xl mx-auto relative">
-    <Swiper
-      spaceBetween={24}
-      slidesPerView={1}
-      loop={true}
-      autoplay={{
-        delay: 4000,
-        disableOnInteraction: false,
-      }}
-      navigation={{
-        nextEl: ".swiper-button-next-custom",
-        prevEl: ".swiper-button-prev-custom",
-      }}
-      breakpoints={{
-        768: { slidesPerView: 2 },
-      }}
-      modules={[Autoplay, Navigation]}
-      className="pb-12"
-    >
-      {testimonials.map((testi, i) => (
-        <SwiperSlide key={i}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="bg-white rounded-xl shadow-lg p-8 border border-gray-200 h-full flex flex-col justify-between min-h-[320px]"
-          >
-            {/* Stars */}
-            <div className="flex justify-center mb-4 text-emerald-500">
-              {[...Array(5)].map((_, index) => (
-                <svg
-                  key={index}
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                  className="w-5 h-5"
-                >
-                  <path d="M12 .587l3.668 7.568L24 9.748l-6 5.857 1.417 8.26L12 19.771 4.583 23.865 6 15.605 0 9.748l8.332-1.593z" />
-                </svg>
-              ))}
-            </div>
-
-            {/* Quote */}
-            <p className="italic text-slate-700 mb-6 text-center flex-grow">
-              "{testi.quote}"
-            </p>
-
-            {/* Name */}
-            <p className="font-semibold text-emerald-600 text-center">
-              - {testi.name}
-            </p>
-          </motion.div>
-        </SwiperSlide>
-      ))}
-    </Swiper>
-
-    {/* Custom Navigation Arrows */}
-    {/* <button
-      className="swiper-button-prev-custom absolute left-[-2.5rem] top-1/2 -translate-y-1/2 cursor-pointer text-emerald-500 hover:text-emerald-600 transition-colors z-10"
-      aria-label="Previous testimonial"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth="2"
-        stroke="currentColor"
-        className="w-6 h-6"
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-      </svg>
-    </button> */}
-{/* 
-    <button
-      className="swiper-button-next-custom absolute right-[-2.5rem] top-1/2 -translate-y-1/2 cursor-pointer text-emerald-500 hover:text-emerald-600 transition-colors z-10"
-      aria-label="Next testimonial"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth="2"
-        stroke="currentColor"
-        className="w-6 h-6"
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-      </svg>
-    </button> */}
-  </div>
-</section>
-
-
-
-
-
-{/* FAQ Accordion Section */}
-  <section className="max-w-4xl mx-auto my-4 px-6 py-12">
-  <h2 className="text-3xl font-heading text-center font-bold mb-10">
-    Frequently Asked Questions
-  </h2>
-
-  <Accordion type="single" collapsible className="space-y-4">
-    {faqs.map((item, i) => (
-      <div key={i} question={item.question} answer={item.answer} />
-    ))}
-  </Accordion>
-</section>
-
-<div>
-      <Footer />
-
-</div>
-    </div>
-  );
-};
+);
 
 export default Home;

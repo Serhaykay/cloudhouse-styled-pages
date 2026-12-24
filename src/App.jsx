@@ -36,7 +36,7 @@ const App = () => {
       <Router>
         {/* <Switch> */}
           <ScrollToTop />
-          <div className="font-poppins">
+          <div className="font-ui text-black">
             <Navbar />
             <Routes>
               <Route exact path="/" element={<Home />} />
@@ -49,7 +49,7 @@ const App = () => {
               <Route exact path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route exact path="/terms-of-service" element={<TermsOfService />} />
               <Route exact path="/PartnerPage" element={<PartnerPage />} />
-              {/* <Route path='/404' element={<NotFoundPage />} /> */}
+              <Route path="*" element={<NotFoundPage />} />
               {/* <Redirect from="*" to="/404" /> */}
             </Routes>
             {/* <WhatsAppButton /> */}

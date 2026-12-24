@@ -1,6 +1,7 @@
 // src/pages/PrivacyPolicy.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Footer from '../components/Footer';
 
 /**
  * Privacy Policy Page for Cloudhouse
@@ -15,21 +16,22 @@ const PrivacyPolicy = () => {
   const lastUpdated = 'October 06, 2025';
   const companyName = 'Cloudhouse247';
   const contactEmail = 'support@cloudhouse247.com';
-  const brandColor = 'text-emerald-600';
+  const brandColor = 'text-brand';
 
   const handlePrint = () => {
     window.print();
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 text-slate-800 font-sans pt-16">
+    <>
+    <main className="min-h-screen bg-white text-black pt-20">
       <div className="max-w-4xl mx-auto py-16 px-6">
         <header className="mb-8">
           <Link to="/" className={`inline-block mb-4 ${brandColor} font-semibold`}>
             ← Back to home
           </Link>
 
-          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Privacy Policy</h1>
+          <h1 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight mb-3">Privacy Policy</h1>
           <p className="text-sm text-slate-500">
             Last updated: <span className="font-medium">{lastUpdated}</span>
           </p>
@@ -42,14 +44,14 @@ const PrivacyPolicy = () => {
             </button>
             <a
               href={`mailto:${contactEmail}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 text-white text-sm shadow-sm hover:bg-emerald-600"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand text-white text-sm shadow-sm hover:bg-black"
             >
               ✉️ Contact Us
             </a>
           </div>
         </header>
 
-        <article className="prose prose-slate max-w-none sm:prose-lg">
+        <article className="max-w-none [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-black/70 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:text-black/70 [&_a]:text-brand [&_a]:underline [&_address]:mt-4 [&_address]:not-italic">
           <section className="mb-8">
             <p>
               {companyName} ("we", "our", or "us") operates the {companyName} website and related services.
@@ -240,6 +242,8 @@ const PrivacyPolicy = () => {
         </footer>
       </div>
     </main>
+    <Footer />
+    </>
   );
 };
 

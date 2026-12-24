@@ -142,12 +142,12 @@ const NewsletterPopup = () => {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email"
             required
-            className="px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            className="px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand/40"
           />
           <button
             type="submit"
             disabled={sending}
-            className="bg-[#10B981] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#0f9d76] transition"
+            className={`text-white px-6 py-3 rounded-lg font-semibold transition bg-brand hover:bg-black`}
           >
             {sending ? "Subscribing..." : "Subscribe"}
           </button>

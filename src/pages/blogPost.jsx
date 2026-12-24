@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { client } from "../sanityClient";
 import { PortableText } from "@portabletext/react";
-import toast from 'react-hot-toast'; // Import toast for notifications
+import toast from 'react-hot-toast';
+
+import Footer from "../components/Footer";
+import { Arrow, primaryClass } from "../components/home/buttons";
+import { PageHero, fieldClass } from "../components/home/sections";
 
 const BlogPost = () => {
   const { slug } = useParams();
@@ -87,84 +91,56 @@ const BlogPost = () => {
       });
   };
 
-  if (loading) {
-    return <div className="text-center py-20">Loading...</div>;
-  }
-
-  if (!post) {
-    return <div className="text-center py-20 text-red-500">Post not found.</div>;
+  if (loading || !post) {
+    return <PageHero title={loading ? "Loading..." : "Post not found"} />;
   }
 
   return (
-    <div className="font-[Poppins] max-w-4xl mx-auto px-4 py-20 pt-64">
-      {/* Post Content */}
-      <h1 className="text-4xl font-bold text-emerald-500 mb-4">{post.title}</h1>
-      <p className="text-sm text-gray-500 mb-6">
-        {new Date(post.publishedAt).toDateString()}
-      </p>
-      {post.mainImage?.asset?.url && (
-        <img
-          src={post.mainImage.asset.url}
-          alt={post.title}
-          className="w-full max-h-[500px] object-cover rounded-xl mb-8"
-        />
-      )}
-      <div className="prose max-w-none">
-        <PortableText value={post.body} />
-      </div>
+    <div className="bg-white">
+      <PageHero title={post.title} text={new Date(post.publishedAt).toDateString()}>
+        <Link to="/blog" className="font-semibold underline underline-offset-4">Back to the blog</Link>
+      </PageHero>
 
-      {/* Comments Section */}
-      <div className="mt-12">
-        <h2 className="text-2xl font-semibold text-emerald-500 mb-6">Comments</h2>
-        {comments.length > 0 ? (
-          <ul className="space-y-4">
-            {comments.map((comment) => (
-              <li key={comment._id} className="bg-[#f9f8ff] p-4 rounded-xl shadow-sm">
-                <p className="font-semibold">{comment.name}</p>
-                <p className="text-gray-500 text-sm">{new Date(comment._createdAt).toDateString()}</p>
-                <p className="mt-2">{comment.comment}</p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>No comments yet. Be the first to comment!</p>
+      <article className="mx-auto max-w-3xl px-6 py-20">
+        {post.mainImage?.asset?.url && (
+          <img src={post.mainImage.asset.url} alt={post.title} className="mb-12 max-h-[500px] w-full rounded-3xl object-cover" />
         )}
-      </div>
+        <div className="max-w-none [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-bold [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-black/70 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:text-black/70 [&_a]:text-brand [&_a]:underline [&_address]:mt-4 [&_address]:not-italic">
+          <PortableText value={post.body} />
+        </div>
 
-      {/* Comment Form */}
-      <div className="mt-12">
-        <h3 className="text-xl font-semibold text-emerald-500 mb-4">Leave a Comment</h3>
-        <form className="space-y-4" onSubmit={handleCommentSubmit}>
-          <div>
-            <label htmlFor="name" className="block text-sm text-gray-600">Name</label>
-            <input
-              id="name"
-              type="text"
-              className="w-full p-3 border rounded-lg"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-          <div>
-            <label htmlFor="comment" className="block text-sm text-gray-600">Comment</label>
-            <textarea
-              id="comment"
-              rows="4"
-              className="w-full p-3 border rounded-lg"
-              required
-              value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
-            />
-          </div>
-          <button
-            type="submit"
-            className="bg-emerald-500 text-white px-6 py-3 rounded-lg"
-          >
-            Submit Comment
-          </button>
-        </form>
-      </div>
+        <section className="mt-20 border-t border-black/10 pt-12">
+          <h2 className="font-display text-3xl font-extrabold">Comments</h2>
+          {comments.length > 0 ? (
+            <ul className="mt-8 space-y-4">
+              {comments.map((comment) => (
+                <li key={comment._id} className="rounded-2xl bg-mist p-5">
+                  <p className="font-semibold">{comment.name}</p>
+                  <p className="text-sm text-black/50">{new Date(comment._createdAt).toDateString()}</p>
+                  <p className="mt-2">{comment.comment}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-4 text-black/60">No comments yet. Be the first to comment!</p>
+          )}
+
+          <h3 className="mt-12 font-display text-2xl font-bold">Leave a comment</h3>
+          <form className="mt-6 space-y-5" onSubmit={handleCommentSubmit}>
+            <label className="block text-sm font-semibold">
+              Name
+              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} className={fieldClass} />
+            </label>
+            <label className="block text-sm font-semibold">
+              Comment
+              <textarea rows="4" required value={commentText} onChange={(e) => setCommentText(e.target.value)} className={fieldClass} />
+            </label>
+            <button type="submit" className={primaryClass}>Post comment<Arrow /></button>
+          </form>
+        </section>
+      </article>
+
+      <Footer />
     </div>
   );
 };
