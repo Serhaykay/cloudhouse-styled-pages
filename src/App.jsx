@@ -5,6 +5,7 @@ import Services from './pages/Services';
 import About from './pages/About';
 import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
+import Book from './pages/Book';
 import Navbar from './components/Navbar';
 import Blog from './pages/blog.jsx';
 import { Toaster } from 'react-hot-toast';
@@ -44,6 +45,7 @@ const App = () => {
               <Route exact path="/about" element={<About />} />
               <Route exact path="/portfolio" element={<Portfolio />} />
               <Route exact path="/contact" element={<Contact />} />
+              <Route exact path="/book" element={<Book />} />
               <Route exact path="/blog" element={<Blog />} />
               <Route exact path="/blog/:slug" element={<BlogPost />} />
               <Route exact path="/privacy-policy" element={<PrivacyPolicy />} />

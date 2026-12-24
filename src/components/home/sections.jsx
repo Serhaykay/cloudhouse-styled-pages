@@ -6,7 +6,8 @@ import { PiMinusBold, PiPlusBold } from "react-icons/pi";
 import { Arrow, primaryClass, pulse } from "./buttons";
 import { Reveal } from "./motion";
 
-export const CALENDLY_URL = "https://calendly.com/cloudhouse-info24/30min";
+export const BOOKING_LINK = "usman-abdulhakeem-olamilekan-olarlemilion-othohh/30min";
+export const BOOKING_URL = `https://cal.com/${BOOKING_LINK}`;
 
 export const heading = "font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl";
 
@@ -86,17 +87,17 @@ export const Faq = ({ faqs, title = "Questions and answers" }) => {
 export const CallToAction = ({
   title = "Let’s build something amazing together",
   text = "We offer tailored solutions to suit your needs. Book a free consultation with us.",
-  label = "Book a free consultation",
+  label,
 }) => (
   <section className="border-t border-black/10 bg-white px-6 py-28 text-center text-black">
     <Reveal className="mx-auto max-w-4xl">
       <h2 className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl">{title}</h2>
       <p className="mx-auto mt-6 max-w-lg text-lg text-black/60">{text}</p>
       <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <Link to="/contact" className={`${primaryClass} ${pulse}`}>{label}<Arrow /></Link>
-        <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border-2 border-black px-7 py-4 font-semibold transition hover:bg-black hover:text-white">
-          Book a call
-        </a>
+        <Link to={label ? "/contact" : "/book"} className={`${primaryClass} ${pulse}`}>{label || "Book a free consultation"}<Arrow /></Link>
+        <Link to={label ? "/book" : "/contact"} className="inline-flex items-center justify-center rounded-full border-2 border-black px-7 py-4 font-semibold transition hover:bg-black hover:text-white">
+          {label ? "Book a call" : "Send a message"}
+        </Link>
       </div>
     </Reveal>
   </section>

@@ -1,15 +1,16 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { PiCalendarCheckDuotone, PiEnvelopeSimpleDuotone, PiMapPinDuotone } from 'react-icons/pi';
 
 import Footer from '../components/Footer';
 import MessageForm from '../components/home/MessageForm';
 import { Reveal } from '../components/home/motion';
-import { CALENDLY_URL, PageHero } from '../components/home/sections';
+import { PageHero } from '../components/home/sections';
 import heroImage from '../assets/images/contact-cloudhouse1.jpg';
 
 const details = [
   [PiEnvelopeSimpleDuotone, 'Email', 'support@cloudhouse247.com', 'mailto:support@cloudhouse247.com'],
-  [PiCalendarCheckDuotone, 'Book a call', 'Pick a 30 minute slot', CALENDLY_URL],
+  [PiCalendarCheckDuotone, 'Book a call', 'Pick a 30 minute slot', '/book'],
   [PiMapPinDuotone, 'Office', '9450 Southwest Gemini Drive, Beaverton, OR 97008, USA'],
 ];
 
@@ -25,8 +26,10 @@ const Contact = () => (
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-brand text-2xl"><Icon aria-hidden="true" /></span>
               <div className="min-w-0">
                 <h2 className="font-display text-lg font-bold">{title}</h2>
-                {href ? (
-                  <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="break-words text-white/70 underline underline-offset-4 hover:text-white">{value}</a>
+                {href?.startsWith('/') ? (
+                  <Link to={href} className="break-words text-white/70 underline underline-offset-4 hover:text-white">{value}</Link>
+                ) : href ? (
+                  <a href={href} className="break-words text-white/70 underline underline-offset-4 hover:text-white">{value}</a>
                 ) : (
                   <p className="text-white/70">{value}</p>
                 )}
