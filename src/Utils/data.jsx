@@ -14,7 +14,7 @@ export const faqs = [
     answer: (
       <div className="space-y-3">
         <p>
-          <strong>1. 5+ years of Industry Expertise:</strong> We’ve gained deep
+          <strong>1. 2+ years of Industry Expertise:</strong> We’ve gained deep
           insights and hands-on experience in delivering high-quality solutions
           tailored to our clients' unique needs. Our proven track record
           reflects our commitment to excellence and continuous growth in a

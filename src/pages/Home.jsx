@@ -37,7 +37,7 @@ const reasons = [
 ];
 
 const stats = [
-  [5, "Years of industry expertise"],
+  [2, "Years of industry expertise"],
   [150, "Successful projects delivered"],
   [27, "Countries served"],
   [20, "Partners trust us"],
